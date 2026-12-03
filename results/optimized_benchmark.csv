@@ -1,0 +1,5 @@
+"implementation","herd_size","horizon_years","elapsed_seconds","speedup_vs_current"
+"simulation.R",100,2,0.22,1
+"simulation_optimized.R",100,2,0.11,2
+"simulation.R",800,2,1.22,1
+"simulation_optimized.R",800,2,1.12,1.08928571428571

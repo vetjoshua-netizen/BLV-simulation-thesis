@@ -1,5 +1,18 @@
 
+# Use the folder containing this script as the project folder when it is run
+# from the command line.  In RStudio, open the BLV-simulation project/folder
+# first so that getwd() is this folder.
+script_file <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+if (length(script_file))
+  setwd(dirname(normalizePath(sub("^--file=", "", script_file[1]))))
+
+if (!file.exists("simulation.R"))
+  stop("Cannot find simulation.R. Set the working directory to the BLV-simulation folder before running burnin.R.")
+
 source("simulation.R")
+
+if (!exists("run_one", mode = "function"))
+  stop("simulation.R was loaded, but run_one() is unavailable. Check simulation.R for a loading error.")
 
 herd_sizes <- c(100L, 200L, 800L)
 index_ages <- c("calf", "heifer", "cow")
@@ -9,7 +22,7 @@ horizon_years <- 100L
 master_seed <- 12345L
 selected_scenario_ids <- getOption("blv_burnin_selected_scenario_ids", NULL)
 output_dir <- getOption("blv_burnin_output_dir",
-                        file.path("results", "introduction_burnin_replacement"))
+                        file.path("results", "introduction_burnin_stable_age_100"))
 cache_dir <- getOption("blv_burnin_cache_dir", NULL)
 dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
 
@@ -110,16 +123,13 @@ years <- 0:horizon_years
 for (i in selected_indices) {
   scenario <- scenario_grid[i, ]
   size <- scenario$herd_size
-  composition <- switch(as.character(size),
-                        "100"=c(calf=12L, heifer=38L, cow=50L),
-                        "200"=c(calf=25L, heifer=75L, cow=100L),
-                        "800"=c(calf=100L, heifer=300L, cow=400L))
+  composition <- default_initial_composition(size)
   params <- make_params(
     herd_size=size,
     horizon_years=horizon_years,
-    init_calves=unname(composition["calf"]),
-    init_heifers=unname(composition["heifer"]),
-    init_cows=unname(composition["cow"]),
+    init_calves=composition$calves,
+    init_heifers=composition$heifers,
+    init_cows=composition$cows,
     init_prevalence=0,
     initial_infected_age=scenario$index_age,
     initial_infected_state=scenario$index_state,
@@ -227,9 +237,4 @@ for (i in selected_indices) {
   print(summary_row)
 }
 
-options(
-  blv_burnin_n_runs=100L,
-  blv_burnin_output_dir=file.path("results", "introduction_burnin_replacement_100"),
-  blv_burnin_cache_dir=file.path("results", "introduction_burnin_replacement_pilot_20")
-)
-source("burnin_initialization.R")
+

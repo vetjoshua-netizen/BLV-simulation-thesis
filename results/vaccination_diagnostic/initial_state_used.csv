@@ -1,0 +1,4 @@
+"herd_size","initial_state_mode","initial_prevalence_scope","init_calves","init_heifers","init_cows","initial_prevalence_source","initial_prevalence","initial_LH_ratio"
+100,"stable_age_structure","all_age_groups",11,29,60,"Completed 100-run replacement burn-in; median across six introduction scenarios",0.888216253556,0.7
+200,"stable_age_structure","all_age_groups",22,58,120,"Completed 100-run replacement burn-in; median across six introduction scenarios",0.891099607537,0.7
+800,"stable_age_structure","all_age_groups",88,234,478,"Completed 100-run replacement burn-in; median across six introduction scenarios",0.890266331043,0.7

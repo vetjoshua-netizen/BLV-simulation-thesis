@@ -1,0 +1,2 @@
+"scenario","herd_size","introduced_age","introduced_state","n_runs","horizon_years","active_runs_at_horizon","extinct_runs_at_horizon","mean_final_prevalence_all_runs","median_final_prevalence_all_runs","mean_final_prevalence_active_runs"
+"N100_one_cow_I_H",100,"cow","I_H",20,100,20,0,0.889695316111188,0.88953313253012,0.889695316111188

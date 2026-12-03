@@ -12,9 +12,23 @@ if (!requireNamespace("R6", quietly=TRUE))
 #1 constants
 STATES <- c("S","R","I_L","I_H");
 AGE_CLASSES <- c("calf","heifer","cow")
-default_initial_composition <- function(n) { 
-  x <- round(c(calf=.125,heifer=.375)*n); 
-  list(calves=x[1],heifers=x[2],cows=n-sum(x)) 
+
+# Stable age composition estimated from the 12-38-50 burn-in:
+# 9.26 calves, 24.49 heifers and 50.00 cows (total = 83.75 animals).
+# The values are normalised so that herd_size remains the total starting herd.
+stable_age_proportions <- c(
+  calf = 9.26 / 83.75,
+  heifer = 24.49 / 83.75,
+  cow = 50.00 / 83.75
+)
+
+default_initial_composition <- function(n) {
+  x <- round(stable_age_proportions[c("calf", "heifer")] * n)
+  list(
+    calves = as.integer(x["calf"]),
+    heifers = as.integer(x["heifer"]),
+    cows = as.integer(n - sum(x))
+  )
 }
 
 #2 parameters
@@ -28,7 +42,7 @@ make_params <- function(
     init_LH_ratio=.70,
     initial_prevalence_scope="cows_only",
     female_calf_entry_rate=.38,
-    calf_mortality_rate=.10,
+    calf_mortality_rate=.10, #0.05
     heifer_mortality_rate=.08,
     cow_culling_rate=.34,
     calf_to_heifer_age=.5,
@@ -62,7 +76,7 @@ make_params <- function(
     # Test-and-remove intervention.
     testing_enabled=FALSE,
     testing_interval_years=.5, #0.25; 0.50; 1.00
-    testing_target_group="all",  #all or ih
+    testing_target_group="all",  # "all" or "heifer_cow"
     testing_remove_policy="all_positive",
     testing_sensitivity_older=.95,
     testing_sensitivity_calf=.91,
@@ -73,8 +87,9 @@ make_params <- function(
     # protection lasts for the remainder of the animal's life.
     vaccination_enabled=FALSE,
 
-    vaccination_groups=c("heifer", "cow"),
+    vaccination_groups="heifer",
     vaccination_coverage=1,
+    vaccination_interval_years=.5,
     vaccine_efficacy=.70,
     vaccination_initial_campaign=TRUE,
     seed=12345L,
@@ -135,6 +150,11 @@ validate_params <- function(p) {
   if (any(!(p$vaccination_groups %in% AGE_CLASSES)))
     stop("vaccination_groups must contain only calf, heifer, and/or cow.")
 
+  if (!is.numeric(p$vaccination_interval_years) ||
+      length(p$vaccination_interval_years) != 1L ||
+      is.na(p$vaccination_interval_years) || p$vaccination_interval_years <= 0)
+    stop("vaccination_interval_years must be a positive number.")
+
   if (length(p$female_calf_entry_rate)!=1L ||
       is.na(p$female_calf_entry_rate) || p$female_calf_entry_rate<0)
     stop("female_calf_entry_rate must be nonnegative.")
@@ -154,8 +174,8 @@ validate_params <- function(p) {
       p$testing_interval_years <= 0)
     stop("testing_interval_years must be positive.")
 
-  if (!(p$testing_target_group %in% c("all", AGE_CLASSES)))
-    stop("testing_target_group must be 'all', 'calf', 'heifer', or 'cow'.")
+  if (!(p$testing_target_group %in% c("all", "heifer_cow")))
+    stop("testing_target_group must be 'all' or 'heifer_cow'.")
 
   if (!(p$testing_remove_policy %in% c("all_positive", "high_only")))
     stop("testing_remove_policy must be 'all_positive' or 'high_only'.")
@@ -179,6 +199,7 @@ Animal<-R6::R6Class(
     state=NULL,
     r_source=NULL,
     vaccinated=FALSE,
+    vaccination_offer_decided=FALSE,
     alive=TRUE,
     initialize=function(
     id,
@@ -417,6 +438,12 @@ blank_acc <- function() {
     external_purchases_for_test_positive = 0L,
     culled_cow = 0L,
     heifers_sold_surplus = 0L,
+
+    # Demographic flows are recorded separately so that yearly changes in
+    # calf/heifer/cow population can be explained with a balance equation.
+    calves_aged_to_heifer = 0L,
+    heifers_aged_to_cow = 0L,
+    heifers_promoted_for_replacement = 0L,
     
     tested_by_age = setNames(
       as.list(rep(0L, 3)),
@@ -574,10 +601,17 @@ init_population <- function(sim) {
 
 #12 recur a scheduled event
 schedule_recurring_events <- function(sim) {
-  # At programme start, offer one dose to the initially eligible animals.
-  # Later cohorts are offered vaccination when they enter an eligible class.
-  if (isTRUE(sim$p$vaccination_enabled) && isTRUE(sim$p$vaccination_initial_campaign))
-    sim$heap$push(0, "vaccination_campaign")
+  # At programme start, offer vaccine to the initially eligible cohort.
+  # Later campaigns only consider animals that entered an eligible group
+  # since the preceding campaign.
+  if (isTRUE(sim$p$vaccination_enabled)) {
+    first_campaign <- if (isTRUE(sim$p$vaccination_initial_campaign)) {
+      0
+    } else {
+      sim$p$vaccination_interval_years
+    }
+    sim$heap$push(first_campaign, "vaccination_campaign")
+  }
 
   sim$heap$push(
     0,
@@ -826,28 +860,39 @@ vaccinate_animal <- function(sim, a) {
   invisible(TRUE)
 }
 
-maybe_vaccinate <- function(sim, a) {
+# Each animal is considered once: at the first scheduled campaign after it
+# enters an eligible age group. Coverage is therefore cohort uptake, not
+# repeated vaccination of all unvaccinated cows at every campaign.
+run_vaccination_campaign <- function(sim) {
   p <- sim$p
-  if (!isTRUE(p$vaccination_enabled) || a$vaccinated || !a$alive ||
-      !(a$age_class %in% p$vaccination_groups) || a$state != "S")
-    return(invisible(FALSE))
+  ids <- unlist(lapply(p$vaccination_groups, function(ac) {
+    sim$herd$by_age[[ac]]$as_vector()
+  }), use.names = FALSE)
 
-  # Coverage is the probability that an eligible, not-yet-vaccinated animal
-  # receives its single lifetime dose at this opportunity.
-  if (runif(1) >= p$vaccination_coverage)
-    return(invisible(FALSE))
+  candidates <- ids[vapply(ids, function(id) {
+    a <- sim$herd$get_animal(id)
+    !is.null(a) && a$alive && !a$vaccination_offer_decided && a$state == "S"
+  }, logical(1))]
 
-  vaccinate_animal(sim, a)
-}
+  if (!length(candidates))
+    return(invisible(NULL))
 
-run_initial_vaccination_campaign <- function(sim) {
-  for (ac in sim$p$vaccination_groups) {
-    ids <- sim$herd$by_age[[ac]]$as_vector()
-    for (id in ids) {
-      a <- sim$herd$get_animal(id)
-      if (!is.null(a)) maybe_vaccinate(sim, a)
-    }
+  # Choose exactly the requested fraction. For example, 34 candidates at
+  # 50% coverage receive 17 offers; the others remain unvaccinated.
+  n_offered <- round(p$vaccination_coverage * length(candidates))
+  offered_ids <- if (n_offered > 0L) {
+    sample(candidates, size = n_offered, replace = FALSE)
+  } else {
+    integer(0)
   }
+
+  for (id in candidates) {
+    a <- sim$herd$get_animal(id)
+    a$vaccination_offer_decided <- TRUE
+  }
+  for (id in offered_ids)
+    vaccinate_animal(sim, sim$herd$get_animal(id))
+
   invisible(NULL)
 }
 
@@ -883,7 +928,8 @@ replace_cow <- function(sim, reason) {
     
     a <- h$get_animal(ids[which.min(bt)])
     h$set_age_class(a, "cow")
-    maybe_vaccinate(sim, a)
+    sim$acc$heifers_promoted_for_replacement <-
+      sim$acc$heifers_promoted_for_replacement + 1L
     
     return()
   }
@@ -904,17 +950,12 @@ replace_cow <- function(sim, reason) {
     s
   )
 
-  maybe_vaccinate(sim, a)
-  
   sim$acc$external_purchases <-
     sim$acc$external_purchases + 1L
   
   if (s %in% c("I_L", "I_H"))
     sim$ever_infected <- TRUE
 }
-
-
-source("simulation.R")
 
 make_empty_sim <- function() {
   p <- make_params(
@@ -934,26 +975,34 @@ make_empty_sim <- function() {
   Simulation$new(p, seed=1L)
 }
 
-# Only the 23-month heifer is eligible; the 21-month heifer must remain a heifer.
-sim <- make_empty_sim()
-young <- sim$herd$new_animal(-21/12, "heifer", "S")
-eligible <- sim$herd$new_animal(-23/12, "heifer", "S")
-stopifnot(identical(eligible_replacement_heifer_ids(sim), eligible$id))
-invisible(replace_cow(sim, "test"))
-stopifnot(sim$herd$n_age("cow") == 1L,
-          sim$herd$get_animal(young$id)$age_class == "heifer",
-          sim$herd$get_animal(eligible$id)$age_class == "cow",
-          sim$acc$external_purchases == 0L)
+# Optional self-check. It is not run automatically when workers source this
+# file, because hundreds of parallel workers would otherwise repeat it.
+run_replacement_window_checks <- function(verbose = TRUE) {
+  # Only the 23-month heifer is eligible; the 21-month heifer remains a heifer.
+  sim <- make_empty_sim()
+  young <- sim$herd$new_animal(-21/12, "heifer", "S")
+  eligible <- sim$herd$new_animal(-23/12, "heifer", "S")
+  schedule_age_up(sim, young)
+  schedule_age_up(sim, eligible)
+  stopifnot(identical(eligible_replacement_heifer_ids(sim), eligible$id))
+  invisible(replace_cow(sim, "test"))
+  stopifnot(sim$herd$n_age("cow") == 1L,
+            sim$herd$get_animal(young$id)$age_class == "heifer",
+            sim$herd$get_animal(eligible$id)$age_class == "cow",
+            sim$acc$external_purchases == 0L)
 
-# With no eligible heifer, the missing cow is bought externally.
-sim <- make_empty_sim()
-invisible(sim$herd$new_animal(-21/12, "heifer", "S"))
-invisible(replace_cow(sim, "test"))
-stopifnot(sim$herd$n_age("cow") == 1L,
-          sim$herd$n_age("heifer") == 1L,
-          sim$acc$external_purchases == 1L)
+  # With no eligible heifer, the missing cow is bought externally.
+  sim <- make_empty_sim()
+  young <- sim$herd$new_animal(-21/12, "heifer", "S")
+  schedule_age_up(sim, young)
+  invisible(replace_cow(sim, "test"))
+  stopifnot(sim$herd$n_age("cow") == 1L,
+            sim$herd$n_age("heifer") == 1L,
+            sim$acc$external_purchases == 1L)
 
-cat("Replacement-window checks passed.\n")
+  if (isTRUE(verbose)) message("Replacement-window checks passed.")
+  invisible(TRUE)
+}
 
 #20 execute a stochastic event
 execute_stochastic <- function(sim, rates, total) {
@@ -1132,6 +1181,8 @@ handle_scheduled <- function(sim, kind, meta) {
         a,
         "heifer"
       )
+      sim$acc$calves_aged_to_heifer <-
+        sim$acc$calves_aged_to_heifer + 1L
       
       if (identical(a$r_source, "maternal"))
         h$set_state(
@@ -1144,7 +1195,6 @@ handle_scheduled <- function(sim, kind, meta) {
         a
       )
 
-      maybe_vaccinate(sim, a)
     }
   }
   
@@ -1165,8 +1215,9 @@ handle_scheduled <- function(sim, kind, meta) {
           a,
           "cow"
         )
+        sim$acc$heifers_aged_to_cow <-
+          sim$acc$heifers_aged_to_cow + 1L
 
-        maybe_vaccinate(sim, a)
       } else {
         h$remove_animal(a)
         sim$acc$heifers_sold_surplus <-
@@ -1176,7 +1227,11 @@ handle_scheduled <- function(sim, kind, meta) {
   }
 
   else if (kind == "vaccination_campaign") {
-    run_initial_vaccination_campaign(sim)
+    run_vaccination_campaign(sim)
+    sim$heap$push(
+      sim$t + sim$p$vaccination_interval_years,
+      "vaccination_campaign"
+    )
   }
 
   else if (kind == "control_test") {
@@ -1216,7 +1271,13 @@ target_ids <- function(sim, target_group) {
     }), use.names = FALSE))
   }
 
-  sim$herd$by_age[[target_group]]$as_vector()
+  if (identical(target_group, "heifer_cow")) {
+    return(unlist(lapply(c("heifer", "cow"), function(ac) {
+      sim$herd$by_age[[ac]]$as_vector()
+    }), use.names = FALSE))
+  }
+
+  stop("Unknown testing target group: ", target_group)
 }
 
 do_control_test <- function(sim) {
