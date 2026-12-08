@@ -1,0 +1,2 @@
+"scenario_id","herd_size","index_age","index_state","horizon_years","n_runs","active_runs_at_horizon","extinct_runs_at_horizon","mean_prevalence_all_runs","median_prevalence_all_runs","mean_prevalence_active_runs"
+"scenario_011",200,"cow","I_L",100,1000,889,111,0.763388758177256,0.855072463768116,0.858705014822561

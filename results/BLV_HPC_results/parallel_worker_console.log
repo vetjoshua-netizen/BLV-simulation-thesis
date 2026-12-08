@@ -1,0 +1,216 @@
+starting worker pid=11620 on localhost:11556 at 16:21:28.481
+starting worker pid=29276 on localhost:11556 at 16:21:28.630
+starting worker pid=19164 on localhost:11556 at 16:21:28.750
+starting worker pid=17312 on localhost:11556 at 16:21:28.871
+starting worker pid=27480 on localhost:11556 at 16:21:28.998
+starting worker pid=3732 on localhost:11556 at 16:21:29.120
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+starting worker pid=16252 on localhost:11556 at 16:26:55.657
+starting worker pid=12468 on localhost:11556 at 16:26:55.790
+starting worker pid=20092 on localhost:11556 at 16:26:55.920
+starting worker pid=15904 on localhost:11556 at 16:26:56.041
+starting worker pid=16184 on localhost:11556 at 16:26:56.164
+starting worker pid=26720 on localhost:11556 at 16:26:56.294
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+starting worker pid=22360 on localhost:11795 at 16:36:21.532
+starting worker pid=28848 on localhost:11795 at 16:36:21.653
+starting worker pid=22356 on localhost:11795 at 16:36:21.775
+starting worker pid=22244 on localhost:11795 at 16:36:21.899
+starting worker pid=26588 on localhost:11795 at 16:36:22.015
+starting worker pid=26524 on localhost:11795 at 16:36:22.136
+starting worker pid=23896 on localhost:11795 at 16:36:22.250
+starting worker pid=31076 on localhost:11795 at 16:36:22.364
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+Replacement-window checks passed.
+starting worker pid=24728 on localhost:11324 at 18:38:11.075
+starting worker pid=3352 on localhost:11324 at 18:38:11.229
+starting worker pid=8 on localhost:11324 at 18:38:11.377
+starting worker pid=28196 on localhost:11324 at 18:38:11.541
+starting worker pid=31032 on localhost:11324 at 18:38:11.682
+starting worker pid=10408 on localhost:11324 at 18:38:11.817
+starting worker pid=4216 on localhost:11324 at 18:38:11.975
+starting worker pid=2720 on localhost:11324 at 18:38:12.113
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+Execution halted
+Execution halted
+Execution halted
+Execution halted
+starting worker pid=31592 on localhost:11212 at 12:58:16.477
+starting worker pid=20724 on localhost:11212 at 12:58:16.592
+starting worker pid=10348 on localhost:11212 at 12:58:16.706
+starting worker pid=25504 on localhost:11212 at 12:58:16.823
+starting worker pid=22812 on localhost:11212 at 12:58:16.941
+starting worker pid=11512 on localhost:11212 at 12:58:17.058
+starting worker pid=5364 on localhost:11212 at 12:58:17.169
+starting worker pid=28480 on localhost:11212 at 12:58:17.280
+starting worker pid=31144 on localhost:11212 at 12:58:17.395
+starting worker pid=26680 on localhost:11212 at 12:58:17.510
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+ze(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+starting worker pid=30308 on localhost:11690 at 13:05:36.267
+starting worker pid=3140 on localhost:11690 at 13:05:36.381
+starting worker pid=27104 on localhost:11690 at 13:05:36.492
+starting worker pid=29272 on localhost:11690 at 13:05:36.603
+starting worker pid=32560 on localhost:11690 at 13:05:36.715
+starting worker pid=1480 on localhost:11690 at 13:05:36.829
+starting worker pid=24956 on localhost:11690 at 13:05:36.941
+starting worker pid=16656 on localhost:11690 at 13:05:37.054
+starting worker pid=2400 on localhost:11690 at 13:05:37.167
+starting worker pid=27832 on localhost:11690 at 13:05:37.277
+starting worker pid=27948 on localhost:11690 at 13:05:37.387
+starting worker pid=24024 on localhost:11690 at 13:05:37.499
+starting worker pid=30428 on localhost:11690 at 13:05:37.610
+starting worker pid=23444 on localhost:11690 at 13:05:37.724
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+ze(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+ze(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+starting worker pid=23408 on localhost:11141 at 13:18:42.895
+starting worker pid=6008 on localhost:11141 at 13:18:43.010
+starting worker pid=21208 on localhost:11141 at 13:18:43.121
+starting worker pid=18504 on localhost:11141 at 13:18:43.235
+starting worker pid=2968 on localhost:11141 at 13:18:43.350
+starting worker pid=20836 on localhost:11141 at 13:18:43.463
+starting worker pid=10028 on localhost:11141 at 13:18:43.575
+starting worker pid=22320 on localhost:11141 at 13:18:43.686
+starting worker pid=21180 on localhost:11141 at 13:18:43.797
+starting worker pid=9852 on localhost:11141 at 13:18:43.909
+starting worker pid=4584 on localhost:11141 at 13:18:44.019
+starting worker pid=10176 on localhost:11141 at 13:18:44.129
+starting worker pid=13704 on localhost:11141 at 13:18:44.239
+starting worker pid=20976 on localhost:11141 at 13:18:44.346
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+ze(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+Execution halted
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+starting worker pid=13752 on localhost:11772 at 00:12:09.183
+starting worker pid=24172 on localhost:11772 at 00:12:09.301
+starting worker pid=23824 on localhost:11772 at 00:12:09.421
+starting worker pid=24140 on localhost:11772 at 00:12:09.538
+starting worker pid=3448 on localhost:11772 at 00:12:09.655
+starting worker pid=2524 on localhost:11772 at 00:12:09.770
+starting worker pid=24952 on localhost:11772 at 00:12:09.885
+starting worker pid=24832 on localhost:11772 at 00:12:10.003
+starting worker pid=23448 on localhost:11772 at 00:12:10.118
+starting worker pid=23280 on localhost:11772 at 00:12:10.232
+starting worker pid=23376 on localhost:11772 at 00:12:10.347
+starting worker pid=21740 on localhost:11772 at 00:12:10.462
+starting worker pid=23480 on localhost:11772 at 00:12:10.573
+starting worker pid=24064 on localhost:11772 at 00:12:10.687
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+Execution halted
+Execution halted
+Execution halted
+Execution halted
+Execution halted
+starting worker pid=20512 on localhost:11830 at 13:17:28.873
+starting worker pid=2104 on localhost:11830 at 13:17:28.985
+starting worker pid=13408 on localhost:11830 at 13:17:29.095
+starting worker pid=15696 on localhost:11830 at 13:17:29.204
+starting worker pid=21220 on localhost:11830 at 13:17:29.314
+starting worker pid=24108 on localhost:11830 at 13:17:29.425
+starting worker pid=26144 on localhost:11830 at 13:17:29.537
+starting worker pid=12996 on localhost:11830 at 13:17:29.645
+starting worker pid=23136 on localhost:11830 at 13:17:29.756
+starting worker pid=28348 on localhost:11830 at 13:17:29.867
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Error in unserialize(node$con) : error reading from connection
+Calls: <Anonymous> ... doTryCatch -> recvData -> recvData.SOCKnode -> unserialize
+Execution halted
+Execution halted
+Execution halted

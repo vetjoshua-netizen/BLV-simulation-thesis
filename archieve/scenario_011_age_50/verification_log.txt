@@ -1,0 +1,84 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+scenario_011 run 1/50 loaded
+scenario_011 run 2/50 loaded
+scenario_011 run 3/50 loaded
+scenario_011 run 4/50 loaded
+scenario_011 run 5/50 loaded
+scenario_011 run 6/50 loaded
+scenario_011 run 7/50 loaded
+scenario_011 run 8/50 loaded
+scenario_011 run 9/50 loaded
+scenario_011 run 10/50 loaded
+scenario_011 run 11/50 loaded
+scenario_011 run 12/50 loaded
+scenario_011 run 13/50 loaded
+scenario_011 run 14/50 loaded
+scenario_011 run 15/50 loaded
+scenario_011 run 16/50 loaded
+scenario_011 run 17/50 loaded
+scenario_011 run 18/50 loaded
+scenario_011 run 19/50 loaded
+scenario_011 run 20/50 loaded
+scenario_011 run 21/50 loaded
+scenario_011 run 22/50 loaded
+scenario_011 run 23/50 loaded
+scenario_011 run 24/50 loaded
+scenario_011 run 25/50 loaded
+scenario_011 run 26/50 loaded
+scenario_011 run 27/50 loaded
+scenario_011 run 28/50 loaded
+scenario_011 run 29/50 loaded
+scenario_011 run 30/50 loaded
+scenario_011 run 31/50 loaded
+scenario_011 run 32/50 loaded
+scenario_011 run 33/50 loaded
+scenario_011 run 34/50 loaded
+scenario_011 run 35/50 loaded
+scenario_011 run 36/50 loaded
+scenario_011 run 37/50 loaded
+scenario_011 run 38/50 loaded
+scenario_011 run 39/50 loaded
+scenario_011 run 40/50 loaded
+scenario_011 run 41/50 loaded
+scenario_011 run 42/50 loaded
+scenario_011 run 43/50 loaded
+scenario_011 run 44/50 loaded
+scenario_011 run 45/50 loaded
+scenario_011 run 46/50 loaded
+scenario_011 run 47/50 loaded
+scenario_011 run 48/50 loaded
+scenario_011 run 49/50 loaded
+scenario_011 run 50/50 loaded
+null device 
+          1 
+  age_class runs active_runs mean_population_all_runs mean_infected_all_runs
+1      calf   50          43                    22.12                   3.56
+2    heifer   50          43                    11.28                   4.96
+3       cow   50          43                   118.94                  99.92
+  median_prevalence_all_runs mean_prevalence_all_runs
+1                  0.1633333                0.1570811
+2                  0.6666667                0.5549181
+3                  0.9915254                0.8501394
+  mean_population_active_runs mean_infected_active_runs
+1                   22.186047                  4.139535
+2                    7.860465                  5.767442
+3                  117.534884                116.186047
+  median_prevalence_active_runs pooled_prevalence_active_runs
+1                     0.1739130                     0.1865828
+2                     0.6666667                     0.7337278
+3                     0.9918699                     0.9885239
+  share_of_all_infected_active_runs
+1                        0.03282921
+2                        0.04573958
+3                        0.92143121
+   scenario_id runs active_runs median_final_prevalence_all_runs
+1 scenario_011   50          43                        0.8515222
+  mean_final_prevalence_all_runs median_final_prevalence_active_runs
+1                      0.7350666                           0.8562092
+  mean_final_prevalence_active_runs mean_external_cow_purchases
+1                         0.8547287                      328.84
+Wrote results to C:\Users\jjagk\Desktop\study\thesis\code\simulation\results\scenario_011_age_50

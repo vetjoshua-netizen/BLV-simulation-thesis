@@ -1,0 +1,4 @@
+"herd_size","initial_state_mode","initial_prevalence_scope","init_calves","init_heifers","init_cows","initial_prevalence","initial_LH_ratio"
+100,"original_parameter_structure","all_age_groups",12,38,50,0.88821625355605,0.7
+200,"original_parameter_structure","all_age_groups",25,75,100,0.891099607536665,0.7
+800,"original_parameter_structure","all_age_groups",100,300,400,0.890266331043265,0.7
